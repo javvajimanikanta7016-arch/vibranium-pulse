@@ -77,11 +77,11 @@
 @keyframes core-breathe {
   0%,
   100% {
-    transform: scale(0.9);
-    opacity: 0.76;
+    transform: scale(0.96);
+    opacity: 0.84;
   }
   50% {
-    transform: scale(1.09);
+    transform: scale(1.035);
     opacity: 1;
   }
 }
@@ -121,15 +121,34 @@
 @keyframes speak-breathe {
   0%,
   100% {
-    transform: scale(0.82);
-    filter: brightness(0.9);
+    transform: scale(0.86);
+    filter: brightness(0.88);
+    box-shadow:
+      0 0 24px color-mix(in oklab, var(--reactor) 38%, transparent),
+      inset 0 0 18px color-mix(in oklab, var(--reactor-bright) 28%, transparent);
   }
-  42% {
+  50% {
     transform: scale(1.2);
-    filter: brightness(1.35);
+    filter: brightness(1.42);
+    box-shadow:
+      0 0 48px 8px color-mix(in oklab, var(--reactor) 64%, transparent),
+      inset 0 0 30px color-mix(in oklab, var(--reactor-bright) 48%, transparent);
   }
-  68% {
-    transform: scale(0.94);
+}
+@keyframes processing-scan {
+  to {
+    transform: rotate(405deg);
+  }
+}
+@keyframes particle-react {
+  0%,
+  100% {
+    scale: 0.85;
+    opacity: 0.72;
+  }
+  50% {
+    scale: 1.35;
+    opacity: 1;
   }
 }
 @keyframes mic-pulse {
@@ -552,6 +571,14 @@
   --orbit-speed: 13s;
   filter: drop-shadow(0 0 34px color-mix(in oklab, var(--reactor) 42%, transparent));
 }
+.atom-listening .atom-core-shell {
+  box-shadow:
+    0 0 38px color-mix(in oklab, var(--reactor) 58%, transparent),
+    inset 0 0 25px color-mix(in oklab, var(--reactor-bright) 42%, transparent);
+}
+.atom-listening .atom-particle {
+  animation-duration: calc(var(--orbit-speed) * 0.38);
+}
 .atom-thinking {
   --orbit-speed: 7s;
   --core-speed: 1.3s;
@@ -568,8 +595,21 @@
 .atom-speaking .atom-core-shell {
   animation: speak-breathe 1.45s ease-in-out infinite;
 }
+.atom-speaking .atom-particle {
+  animation:
+    particle-travel calc(var(--orbit-speed) * 0.46) linear infinite,
+    particle-react 1.45s ease-in-out infinite;
+}
+.atom-speaking .atom-particle-b,
+.atom-speaking .atom-particle-d,
+.atom-speaking .atom-particle-f {
+  animation-delay: -7s, -0.725s;
+}
 .atom-thinking .atom-orbit {
   border-style: dashed;
+}
+.atom-thinking .atom-core-grid {
+  animation: processing-scan 1.1s linear infinite;
 }
 .atom-thinking .atom-core {
   box-shadow:
