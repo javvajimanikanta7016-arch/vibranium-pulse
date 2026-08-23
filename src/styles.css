@@ -4,28 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --font-sans: "Exo 2", sans-serif;
+  --font-display: "Oxanium", sans-serif;
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -45,100 +29,1019 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-reactor: var(--reactor);
+  --color-reactor-bright: var(--reactor-bright);
+  --color-violet: var(--violet);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.4rem;
+  --background: oklch(0.105 0.027 256);
+  --foreground: oklch(0.93 0.025 220);
+  --card: oklch(0.16 0.032 251 / 72%);
+  --card-foreground: oklch(0.93 0.025 220);
+  --popover: oklch(0.15 0.032 252);
+  --popover-foreground: oklch(0.93 0.025 220);
+  --primary: oklch(0.78 0.145 208);
+  --primary-foreground: oklch(0.105 0.027 256);
+  --secondary: oklch(0.22 0.04 252);
+  --secondary-foreground: oklch(0.91 0.04 215);
+  --muted: oklch(0.19 0.027 252);
+  --muted-foreground: oklch(0.66 0.04 225);
+  --accent: oklch(0.27 0.07 233);
+  --accent-foreground: oklch(0.95 0.025 210);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.63 0.12 220 / 22%);
+  --input: oklch(0.63 0.12 220 / 25%);
+  --ring: oklch(0.76 0.15 205);
+  --reactor: oklch(0.72 0.16 221);
+  --reactor-bright: oklch(0.92 0.11 198);
+  --violet: oklch(0.68 0.17 290);
+  --panel: oklch(0.145 0.03 251 / 66%);
+  --panel-strong: oklch(0.185 0.04 248 / 90%);
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes core-breathe {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.76;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+@keyframes orbit-a {
+  to {
+    transform: rotateX(66deg) rotateZ(360deg);
+  }
+}
+@keyframes orbit-b {
+  to {
+    transform: rotateY(64deg) rotateZ(-360deg);
+  }
+}
+@keyframes orbit-c {
+  to {
+    transform: rotateX(62deg) rotateY(28deg) rotateZ(360deg);
+  }
+}
+@keyframes particle-travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes wave-pulse {
+  0% {
+    transform: scale(0.48);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+@keyframes speak-breathe {
+  0%,
+  100% {
+    transform: scale(0.82);
+    filter: brightness(0.9);
+  }
+  42% {
+    transform: scale(1.2);
+    filter: brightness(1.35);
+  }
+  68% {
+    transform: scale(0.94);
+  }
+}
+@keyframes mic-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--reactor) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+    box-sizing: border-box;
   }
-
+  html {
+    background: var(--background);
+  }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  button,
+  input,
+  textarea,
+  select {
+    letter-spacing: 0;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+.jarvis-shell {
+  min-height: 100svh;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--reactor) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--reactor) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 56% 32%,
+      color-mix(in oklab, var(--reactor) 9%, transparent),
+      transparent 36%
+    );
+  background-size:
+    56px 56px,
+    56px 56px,
+    100% 100%;
+}
+.jarvis-sidebar {
+  width: 214px;
+  flex: 0 0 214px;
+  min-height: 100svh;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 15px;
+  border-right: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 86%, transparent);
+  backdrop-filter: blur(18px);
+  transition:
+    width 0.25s ease,
+    flex-basis 0.25s ease;
+}
+.jarvis-sidebar.is-collapsed {
+  width: 76px;
+  flex-basis: 76px;
+}
+.brand-lockup {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  font-family: var(--font-display);
+}
+.brand-lockup strong {
+  display: block;
+  font-size: 16px;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+.brand-lockup small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 8px;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--reactor);
+  transform: rotate(45deg);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--reactor) 28%, transparent);
+}
+.brand-mark span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--reactor-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--reactor);
+}
+.jarvis-sidebar nav {
+  display: grid;
+  gap: 7px;
+  margin-top: 44px;
+}
+.nav-button {
+  width: 100%;
+  height: 43px;
+  justify-content: flex-start;
+  gap: 13px;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+}
+.nav-button:hover,
+.nav-button.is-active {
+  color: var(--reactor-bright);
+  background: color-mix(in oklab, var(--reactor) 10%, transparent);
+  border-left-color: var(--reactor);
+}
+.is-collapsed .nav-button {
+  justify-content: center;
+  padding: 0;
+}
+.is-collapsed .nav-button span,
+.is-collapsed .brand-lockup > div:last-child,
+.is-collapsed .system-chip span {
+  display: none;
+}
+.collapse-button {
+  position: absolute;
+  right: -14px;
+  top: 81px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--reactor);
+  border-radius: 50%;
+}
+.system-chip {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px;
+  color: var(--reactor);
+  border: 1px solid var(--border);
+  background: var(--card);
+  overflow: hidden;
+}
+.system-chip svg {
+  width: 18px;
+  flex: 0 0 18px;
+}
+.system-chip small,
+.system-chip strong {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+.system-chip strong {
+  color: var(--foreground);
+  margin-top: 2px;
+}
+.workspace {
+  min-width: 0;
+  flex: 1;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  height: 66px;
+  flex: 0 0 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 76%, transparent);
+  backdrop-filter: blur(12px);
+}
+.topbar h1 {
+  font: 600 17px var(--font-display);
+  letter-spacing: 0.3em;
+  margin: 0;
+}
+.topbar > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mobile-menu {
+  display: none;
+  color: var(--reactor);
+}
+.online-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--reactor-bright);
+  font: 500 9px var(--font-display);
+  letter-spacing: 0.2em;
+}
+.online-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--reactor-bright);
+  box-shadow: 0 0 10px var(--reactor);
+}
+.command-view {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(430px, 1.05fr) minmax(420px, 0.95fr);
+}
+.reactor-zone {
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+.reactor-zone::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: repeating-radial-gradient(
+    circle,
+    color-mix(in oklab, var(--reactor) 9%, transparent) 0 1px,
+    transparent 1px 48px
+  );
+  mask-image: radial-gradient(circle, #000, transparent 67%);
+  opacity: 0.5;
+}
+.atom-stage {
+  --orbit-speed: 25s;
+  --core-speed: 4.8s;
+  position: relative;
+  width: clamp(270px, 33vw, 470px);
+  aspect-ratio: 1;
+  perspective: 900px;
+  filter: drop-shadow(0 0 28px color-mix(in oklab, var(--reactor) 24%, transparent));
+  transition: filter 0.5s ease;
+}
+.atom-ambient {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--reactor-bright) 25%, transparent),
+    color-mix(in oklab, var(--violet) 7%, transparent) 35%,
+    transparent 68%
+  );
+}
+.atom-orbit {
+  position: absolute;
+  inset: 18%;
+  border: 1px solid color-mix(in oklab, var(--reactor-bright) 56%, transparent);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 0 8px color-mix(in oklab, var(--reactor) 32%, transparent),
+    inset 0 0 9px color-mix(in oklab, var(--violet) 18%, transparent);
+}
+.atom-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px dashed color-mix(in oklab, var(--reactor) 18%, transparent);
+  border-radius: 50%;
+}
+.atom-orbit-a {
+  animation: orbit-a var(--orbit-speed) linear infinite;
+}
+.atom-orbit-b {
+  inset: 24% 13%;
+  animation: orbit-b calc(var(--orbit-speed) * 0.83) linear infinite;
+}
+.atom-orbit-c {
+  inset: 12% 27%;
+  animation: orbit-c calc(var(--orbit-speed) * 1.15) linear infinite;
+}
+.atom-particle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--reactor-bright);
+  box-shadow: 0 0 8px 2px var(--reactor);
+  offset-path: border-box;
+  animation: particle-travel calc(var(--orbit-speed) * 0.46) linear infinite;
+}
+.atom-particle-b,
+.atom-particle-d,
+.atom-particle-f {
+  animation-delay: -7s;
+  background: var(--violet);
+}
+.atom-core-shell {
+  position: absolute;
+  inset: 39%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--reactor-bright) 70%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--reactor-bright) 30%, transparent),
+    transparent 70%
+  );
+  box-shadow:
+    0 0 30px color-mix(in oklab, var(--reactor) 45%, transparent),
+    inset 0 0 22px color-mix(in oklab, var(--reactor-bright) 35%, transparent);
+  animation: core-breathe var(--core-speed) ease-in-out infinite;
+}
+.atom-core {
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--reactor-bright);
+  box-shadow:
+    0 0 10px var(--reactor-bright),
+    0 0 28px 8px var(--reactor),
+    0 0 65px 18px color-mix(in oklab, var(--violet) 32%, transparent);
+}
+.atom-core-grid {
+  position: absolute;
+  inset: 14%;
+  border: 1px solid color-mix(in oklab, var(--reactor) 65%, transparent);
+  transform: rotate(45deg);
+}
+.atom-axis {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--reactor), transparent);
+  opacity: 0.23;
+}
+.atom-axis-y {
+  transform: rotate(90deg);
+}
+.atom-wave {
+  position: absolute;
+  inset: 9%;
+  border: 1px solid color-mix(in oklab, var(--reactor) 45%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+}
+.atom-wave-two {
+  animation-delay: 0.65s !important;
+}
+.atom-spark {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--reactor-bright);
+  box-shadow: 0 0 8px var(--reactor);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+.atom-spark-0 {
+  top: 19%;
+  left: 32%;
+}
+.atom-spark-1 {
+  top: 27%;
+  right: 19%;
+}
+.atom-spark-2 {
+  bottom: 21%;
+  left: 25%;
+}
+.atom-spark-3 {
+  bottom: 16%;
+  right: 32%;
+}
+.atom-spark-4 {
+  top: 48%;
+  left: 13%;
+}
+.atom-spark-5 {
+  top: 58%;
+  right: 10%;
+}
+.atom-listening {
+  --orbit-speed: 13s;
+  filter: drop-shadow(0 0 34px color-mix(in oklab, var(--reactor) 42%, transparent));
+}
+.atom-thinking {
+  --orbit-speed: 7s;
+  --core-speed: 1.3s;
+}
+.atom-speaking {
+  --orbit-speed: 9s;
+  --core-speed: 1.45s;
+  filter: drop-shadow(0 0 42px color-mix(in oklab, var(--reactor) 52%, transparent));
+}
+.atom-listening .atom-wave,
+.atom-speaking .atom-wave {
+  animation: wave-pulse 2s ease-out infinite;
+}
+.atom-speaking .atom-core-shell {
+  animation: speak-breathe 1.45s ease-in-out infinite;
+}
+.atom-thinking .atom-orbit {
+  border-style: dashed;
+}
+.atom-thinking .atom-core {
+  box-shadow:
+    0 0 14px var(--reactor-bright),
+    0 0 38px 12px var(--reactor),
+    0 0 80px 22px color-mix(in oklab, var(--violet) 40%, transparent);
+}
+.mode-readout {
+  position: relative;
+  text-align: center;
+  margin-top: -20px;
+  z-index: 2;
+  min-height: 52px;
+}
+.mode-readout small {
+  display: block;
+  color: var(--muted-foreground);
+  font: 500 8px var(--font-display);
+  letter-spacing: 0.24em;
+}
+.mode-readout strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--reactor-bright);
+  font: 500 15px var(--font-display);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 14px color-mix(in oklab, var(--reactor) 58%, transparent);
+}
+.telemetry {
+  position: absolute;
+  top: 49%;
+  z-index: 2;
+  color: var(--muted-foreground);
+  font: 500 7px var(--font-display);
+  letter-spacing: 0.18em;
+}
+.telemetry span,
+.telemetry strong {
+  display: block;
+}
+.telemetry strong {
+  color: var(--reactor);
+  margin-top: 5px;
+}
+.telemetry-left {
+  left: 6%;
+  text-align: right;
+}
+.telemetry-right {
+  right: 6%;
+}
+.chat-console {
+  min-height: 0;
+  padding: 24px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--background) 35%, transparent),
+    color-mix(in oklab, var(--panel) 48%, transparent)
+  );
+}
+.console-heading {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font: 500 8px var(--font-display);
+  letter-spacing: 0.18em;
+}
+.chat-window {
+  min-height: 180px;
+}
+.conversation-content {
+  gap: 22px;
+  padding: 24px 4px 16px;
+}
+.message-label {
+  color: var(--reactor);
+  font: 600 8px var(--font-display);
+  letter-spacing: 0.22em;
+}
+.jarvis-message {
+  position: relative;
+  padding: 12px 14px !important;
+  border: 1px solid var(--border);
+  border-radius: 3px !important;
+  background: var(--panel) !important;
+  color: var(--foreground) !important;
+  line-height: 1.7;
+  box-shadow: inset 2px 0 var(--reactor);
+}
+.is-user .jarvis-message {
+  background: color-mix(in oklab, var(--reactor) 12%, var(--panel)) !important;
+  box-shadow: inset -2px 0 var(--reactor);
+}
+.message-error {
+  border-color: color-mix(in oklab, var(--destructive) 50%, transparent) !important;
+  box-shadow: inset 2px 0 var(--destructive) !important;
+}
+.thinking-line {
+  padding: 8px 2px;
+  color: var(--reactor-bright);
+  font-size: 12px;
+}
+.jarvis-composer {
+  flex: 0 0 auto;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  background: var(--panel-strong) !important;
+  box-shadow:
+    0 0 24px color-mix(in oklab, var(--reactor) 8%, transparent),
+    inset 0 0 22px color-mix(in oklab, var(--reactor) 3%, transparent);
+}
+.jarvis-composer textarea {
+  min-height: 66px !important;
+  padding: 15px !important;
+  font-size: 14px !important;
+}
+.jarvis-composer [data-slot="input-group-addon"] {
+  padding: 6px 8px 8px !important;
+}
+.mic-button {
+  color: var(--reactor) !important;
+}
+.mic-button.is-listening {
+  background: color-mix(in oklab, var(--reactor) 18%, transparent) !important;
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+.input-hint {
+  align-self: center;
+  color: var(--muted-foreground);
+  font: 500 7px var(--font-display);
+  letter-spacing: 0.16em;
+}
+.speech-indicator {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+  color: var(--reactor-bright);
+  font: 500 9px var(--font-display);
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 22px color-mix(in oklab, var(--reactor) 18%, transparent);
+}
+.mobile-nav {
+  display: none;
+}
+.content-panel {
+  flex: 1;
+  overflow: auto;
+  padding: clamp(28px, 5vw, 68px);
+}
+.content-panel > header {
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+}
+.content-panel > header small {
+  color: var(--reactor);
+  font: 500 9px var(--font-display);
+  letter-spacing: 0.24em;
+}
+.content-panel h2 {
+  margin: 7px 0 0;
+  font: 600 clamp(28px, 4vw, 44px) var(--font-display);
+  letter-spacing: 0.05em;
+}
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.data-card,
+.feature-card,
+.metric-card,
+.setting-row {
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(12px);
+}
+.data-card {
+  min-height: 155px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-shadow: inset 0 1px color-mix(in oklab, var(--reactor) 12%, transparent);
+}
+.data-card svg,
+.feature-card > svg {
+  width: 20px;
+  color: var(--reactor);
+  margin-bottom: 18px;
+}
+.data-card span {
+  color: var(--reactor-bright);
+  font: 500 11px var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.data-card small,
+.feature-card small,
+.metric-card small {
+  margin-top: auto;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.data-card p {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.learning-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+.feature-card {
+  min-height: 330px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.feature-card h3 {
+  font: 600 40px var(--font-display);
+  margin: 18px 0 0;
+}
+.feature-card p {
+  color: var(--reactor-bright);
+  font-size: 18px;
+  margin: 4px 0 auto;
+}
+.panel-stack {
+  display: grid;
+  gap: 12px;
+}
+.metric-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.metric-card strong {
+  margin-top: 8px;
+  font: 500 20px var(--font-display);
+  color: var(--reactor-bright);
+}
+.progress-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0 9px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.progress-row strong {
+  color: var(--reactor);
+}
+.goals-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.goal-card p {
+  min-height: 42px;
+}
+.goal-card .progress-row {
+  margin-top: auto;
+}
+.notes-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.notes-toolbar label {
+  position: relative;
+  display: flex;
+  flex: 1;
+}
+.notes-toolbar label > svg {
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 15px;
+  color: var(--muted-foreground);
+}
+.notes-toolbar label:first-child input {
+  padding-left: 36px;
+}
+.notes-toolbar input {
+  border-color: var(--border);
+  background: var(--card);
+}
+.note-card {
+  min-height: 120px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.note-card div {
+  min-width: 0;
+}
+.note-card button {
+  color: var(--muted-foreground);
+}
+.settings-list {
+  max-width: 780px;
+  border-top: 1px solid var(--border);
+}
+.setting-row {
+  min-height: 76px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 0;
+}
+.setting-row span strong,
+.setting-row span small {
+  display: block;
+}
+.setting-row span strong {
+  font: 500 13px var(--font-display);
+}
+.setting-row span small {
+  margin-top: 5px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.setting-row select {
+  color: var(--foreground);
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+  .command-view {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+  .reactor-zone {
+    min-height: 480px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .chat-console {
+    min-height: 520px;
+  }
+  .panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .jarvis-shell {
+    overflow: auto;
+  }
+  .jarvis-sidebar {
+    display: none;
+  }
+  .workspace {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 70px;
+  }
+  .topbar {
+    height: 58px;
+    flex-basis: 58px;
+    padding: 0 18px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .mobile-menu {
+    display: inline-flex;
+  }
+  .command-view {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .reactor-zone {
+    min-height: 390px;
+  }
+  .atom-stage {
+    width: min(82vw, 340px);
+  }
+  .telemetry {
+    display: none;
+  }
+  .mode-readout {
+    margin-top: -12px;
+  }
+  .chat-console {
+    min-height: 470px;
+    padding: 18px 15px 22px;
+  }
+  .console-heading {
+    font-size: 7px;
+  }
+  .conversation-content {
+    padding-inline: 1px;
+  }
+  .mobile-nav {
+    display: grid;
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 66px;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid var(--border);
+    background: color-mix(in oklab, var(--background) 90%, transparent);
+    backdrop-filter: blur(18px);
+  }
+  .mobile-nav button {
+    height: 65px;
+    padding: 5px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 0;
+    color: var(--muted-foreground);
+  }
+  .mobile-nav button svg {
+    width: 17px;
+  }
+  .mobile-nav button small {
+    font-size: 7px;
+    text-transform: uppercase;
+  }
+  .mobile-nav button.is-active {
+    color: var(--reactor-bright);
+    background: color-mix(in oklab, var(--reactor) 9%, transparent);
+    border-top: 1px solid var(--reactor);
+  }
+  .speech-indicator {
+    bottom: 76px;
+    right: 12px;
+  }
+  .content-panel {
+    padding: 28px 16px 90px;
+  }
+  .panel-grid,
+  .goals-grid,
+  .learning-layout {
+    grid-template-columns: 1fr;
+  }
+  .notes-toolbar {
+    flex-direction: column;
+  }
+  .data-card {
+    min-height: 130px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
