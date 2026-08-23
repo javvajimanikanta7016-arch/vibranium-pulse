@@ -34,7 +34,7 @@ import { Button } from "@/components/ui/button";
 import { sendChatMessage } from "@/lib/jarvis-api";
 import { cn } from "@/lib/utils";
 import { GoalsPanel, LearningPanel, MemoryPanel, NotesPanel, SettingsPanel } from "./panels";
-import type { ChatMessage, JarvisMode, Section } from "./types";
+import type { ChatMessage, JarvisMode, Section, VibraniumAtomState } from "./types";
 import { VibraniumAtom } from "./vibranium-atom";
 
 const navItems = [
@@ -60,6 +60,13 @@ const statusLabels: Record<JarvisMode, string> = {
   LISTENING: "Listening...",
   THINKING: "Thinking...",
   SPEAKING: "JARVIS is speaking...",
+};
+
+const atomStateByMode: Record<JarvisMode, VibraniumAtomState> = {
+  IDLE: "idle",
+  LISTENING: "listening",
+  THINKING: "thinking",
+  SPEAKING: "speaking",
 };
 
 export function JarvisApp() {
@@ -182,7 +189,7 @@ export function JarvisApp() {
                 <span>CORE</span>
                 <strong>STABLE</strong>
               </div>
-              <VibraniumAtom mode={mode} />
+              <VibraniumAtom state={atomStateByMode[mode]} />
               <div className="telemetry telemetry-right">
                 <span>SYNC</span>
                 <strong>{mode === "IDLE" ? "98.7%" : "ACTIVE"}</strong>

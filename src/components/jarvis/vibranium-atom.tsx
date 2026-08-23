@@ -1,13 +1,18 @@
 import { cn } from "@/lib/utils";
-import type { JarvisMode } from "./types";
+import type { VibraniumAtomState } from "./types";
 
 const particles = [0, 1, 2, 3, 4, 5];
 
-export function VibraniumAtom({ mode }: { mode: JarvisMode }) {
+type VibraniumAtomProps = {
+  state: VibraniumAtomState;
+};
+
+export function VibraniumAtom({ state }: VibraniumAtomProps) {
   return (
     <div
-      className={cn("atom-stage", `atom-${mode.toLowerCase()}`)}
-      aria-label={`JARVIS ${mode.toLowerCase()}`}
+      className={cn("atom-stage", `atom-${state}`)}
+      aria-label={`JARVIS ${state}`}
+      data-state={state}
     >
       <div className="atom-ambient" />
       <div className="atom-wave atom-wave-one" />
