@@ -1085,3 +1085,22 @@
     scroll-behavior: auto !important;
   }
 }
+.stop-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in oklab, var(--reactor) 55%, transparent);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--reactor) 12%, transparent);
+  color: var(--reactor-bright);
+  transition: 0.2s ease;
+}
+
+.stop-button:hover {
+  background: color-mix(in oklab, var(--reactor) 22%, transparent);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--reactor) 35%, transparent);
+}
+
+.stop-button svg {
+  width: 16px;
+  height: 16px;
+}
