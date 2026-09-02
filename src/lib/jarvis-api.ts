@@ -1,4 +1,4 @@
-const DEFAULT_API_URL = "http://127.0.0.1:5000";
+const DEFAULT_API_URL = "http://10.91.108.189:5000";
 
 type ChatResponse = {
   reply?: unknown;
@@ -14,18 +14,16 @@ type ChatHistoryResponse = {
   messages?: unknown;
 };
 
-
 // ==================================================
 // API BASE URL
 // ==================================================
 
 function getBaseUrl(): string {
   return (
-    import.meta.env["VITE_JARVIS_API_URL"] ||
+    import.meta.env.VITE_JARVIS_API_URL ||
     DEFAULT_API_URL
   ).replace(/\/$/, "");
 }
-
 
 // ==================================================
 // SEND CHAT MESSAGE
@@ -34,7 +32,6 @@ function getBaseUrl(): string {
 export async function sendChatMessage(
   message: string,
 ): Promise<string> {
-
   const response = await fetch(
     `${getBaseUrl()}/chat`,
     {
@@ -50,35 +47,26 @@ export async function sendChatMessage(
     },
   );
 
-
   if (!response.ok) {
-
     throw new Error(
       `JARVIS link unavailable (${response.status})`,
     );
-
   }
-
 
   const data =
     (await response.json()) as ChatResponse;
-
 
   if (
     typeof data.reply !== "string" ||
     !data.reply.trim()
   ) {
-
     throw new Error(
       "JARVIS returned an invalid response",
     );
-
   }
-
 
   return data.reply.trim();
 }
-
 
 // ==================================================
 // LOAD CHAT HISTORY
@@ -87,62 +75,42 @@ export async function sendChatMessage(
 export async function getChatHistory(): Promise<
   BackendChatMessage[]
 > {
-
   const response = await fetch(
     `${getBaseUrl()}/chat/history`,
     {
       method: "GET",
-
       cache: "no-store",
     },
   );
 
-
   if (!response.ok) {
-
     throw new Error(
       `Unable to load chat history (${response.status})`,
     );
-
   }
-
 
   const data =
     (await response.json()) as ChatHistoryResponse;
 
-
-  if (
-    !Array.isArray(data.messages)
-  ) {
-
+  if (!Array.isArray(data.messages)) {
     throw new Error(
       "JARVIS returned invalid chat history",
     );
-
   }
-
 
   return data.messages.filter(
     (
       message,
     ): message is BackendChatMessage => {
-
       if (
         typeof message !== "object" ||
         message === null
       ) {
-
         return false;
-
       }
 
-
       const item =
-        message as Record<
-          string,
-          unknown
-        >;
-
+        message as Record<string, unknown>;
 
       return (
         (
@@ -151,8 +119,6 @@ export async function getChatHistory(): Promise<
         ) &&
         typeof item["text"] === "string"
       );
-
     },
   );
-
 }

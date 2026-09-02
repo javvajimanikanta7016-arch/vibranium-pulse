@@ -237,6 +237,17 @@ export function JarvisApp() {
     setBusy,
   ] = useState(false);
 
+  function createMessageId(): string {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
+  }
+
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 
   // =================================================
   // SPEECH OUTPUT
@@ -294,7 +305,7 @@ export function JarvisApp() {
               ) => ({
 
                 id:
-                  crypto.randomUUID(),
+                  createMessageId(),
 
                 role:
                   message.role,
@@ -356,7 +367,7 @@ useEffect(() => {
   }
 
   const message =
-    `${greeting}. All systems are online. How may I assist you?`;
+    `${greeting}. All systems are online. How can I assist you?`;
 
   setMessages((items) => {
     const hasRealConversation =
@@ -440,7 +451,7 @@ useEffect(() => {
         {
 
           id:
-            crypto.randomUUID(),
+            createMessageId(),
 
           role:
             "user",
@@ -493,7 +504,7 @@ useEffect(() => {
           {
 
             id:
-              crypto.randomUUID(),
+              createMessageId(),
 
             role:
               "assistant",
@@ -584,7 +595,7 @@ useEffect(() => {
           {
 
             id:
-              crypto.randomUUID(),
+              createMessageId(),
 
             role:
               "assistant",

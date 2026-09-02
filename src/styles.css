@@ -682,7 +682,9 @@
   letter-spacing: 0.18em;
 }
 .chat-window {
-  min-height: 180px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 .conversation-content {
   gap: 22px;
@@ -975,15 +977,18 @@
 }
 @media (max-width: 720px) {
   .jarvis-shell {
-    overflow: auto;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
   }
   .jarvis-sidebar {
     display: none;
   }
   .workspace {
-    height: auto;
-    min-height: 100svh;
-    padding-bottom: 70px;
+  height: 100svh;
+  min-height: 0;
+  padding-bottom: 66px;
+  overflow: hidden;
   }
   .topbar {
     height: 58px;
@@ -997,15 +1002,20 @@
     display: inline-flex;
   }
   .command-view {
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   }
   .reactor-zone {
-    min-height: 390px;
+  flex: 0 0 330px;
+  min-height: 330px;
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
   }
   .atom-stage {
-    width: min(82vw, 340px);
+  width: min(72vw, 300px);
   }
   .telemetry {
     display: none;
@@ -1014,8 +1024,9 @@
     margin-top: -12px;
   }
   .chat-console {
-    min-height: 470px;
-    padding: 18px 15px 22px;
+  flex: 1;
+  min-height: 0;
+  padding: 18px 15px 22px;
   }
   .console-heading {
     font-size: 7px;
@@ -1103,4 +1114,31 @@
 .stop-button svg {
   width: 16px;
   height: 16px;
+}
+
+/* ==================================================
+   JARVIS CUSTOM SCROLLBAR
+   ================================================== */
+
+.chat-window {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 220, 255, 0.45) transparent;
+}
+
+.chat-window::-webkit-scrollbar {
+  width: 7px;
+}
+
+.chat-window::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-window::-webkit-scrollbar-thumb {
+  background: rgba(0, 220, 255, 0.35);
+  border-radius: 999px;
+  border: 1px solid rgba(0, 220, 255, 0.15);
+}
+
+.chat-window::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 220, 255, 0.65);
 }
