@@ -957,12 +957,56 @@ useEffect(() => {
         ========================================== */}
 
         {
-          section === "home" ||
-          section === "chat" ? (
+          section === "home" ? (
 
-            <div
-              className="command-view"
-            >
+            <div className="home-view">
+
+              <section className="home-core">
+
+                  <div className="home-eyebrow">
+                    JARVIS CORE
+                  </div>
+
+                  <div className="home-atom">
+                    <VibraniumAtom
+                      state={atomStateByMode[mode]}
+                    />
+                  </div>
+
+                  <div className="home-title">
+                    <h2>JARVIS</h2>
+
+                    <span>
+                      PERSONAL AI SYSTEM
+                    </span>
+                  </div>
+
+                  <p className="home-description">
+                    Built to understand, learn, remember,
+                    reason, and interact with its user.
+                  </p>
+
+                  <div className="home-divider" />
+
+                  <div className="home-birth">
+
+                    <small>
+                      BORN
+                    </small>
+
+                    <strong>
+                      18 JULY 2026
+                    </strong>
+
+                  </div>
+
+              </section>
+
+            </div>
+
+          ) : section === "chat" ? (
+
+            <div className="command-view">
 
 
               {/* ====================================
