@@ -14,6 +14,7 @@ import {
   MessageSquare,
   Mic,
   NotebookPen,
+  ListTodo,
   Settings,
   ShieldCheck,
   Square,
@@ -72,6 +73,7 @@ import {
   LearningPanel,
   MemoryPanel,
   NotesPanel,
+  PlanningPanel,
   SettingsPanel,
 } from "./panels";
 
@@ -85,6 +87,8 @@ import type {
 
 
 import { VibraniumAtom } from "./vibranium-atom";
+
+type AppSection = Section | "planning";
 
 
 // ==================================================
@@ -126,6 +130,12 @@ const navItems = [
     id: "notes",
     label: "Notes",
     icon: NotebookPen,
+  },
+
+    {
+    id: "planning",
+    label: "Planning",
+    icon: ListTodo,
   },
 
   {
@@ -209,7 +219,7 @@ export function JarvisApp() {
   const [
     section,
     setSection,
-  ] = useState<Section>("home");
+  ] = useState<AppSection>("home");
 
 
   const [
@@ -854,7 +864,7 @@ useEffect(() => {
 
                   onClick={() =>
                     setSection(
-                      item.id,
+                      item.id as Section,
                     )
                   }
 
@@ -1418,6 +1428,10 @@ useEffect(() => {
           ) : section === "notes" ? (
 
             <NotesPanel />
+
+          ) : section === "planning" ? (
+
+            <PlanningPanel />
 
           ) : (
 

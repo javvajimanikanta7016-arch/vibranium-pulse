@@ -1,4 +1,9 @@
-import { useCallback, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 type SpeechRecognitionResultEvent = Event & {
   results: {
@@ -47,10 +52,12 @@ declare global {
 
 type UseVoiceOptions = {
   onTranscript: (text: string) => void;
+  enabled?: boolean;
 };
 
 export function useVoice({
   onTranscript,
+  enabled = true,
 }: UseVoiceOptions) {
   const recognitionRef =
     useRef<SpeechRecognitionInstance | null>(null);
@@ -69,6 +76,11 @@ export function useVoice({
       console.log("[Voice] Start requested.");
 
       setError(null);
+
+      if (!enabled) {
+        setError("Microphone input is disabled in Settings.");
+        return;
+      }
 
       // --------------------------------------------
       // Check browser speech recognition support
@@ -339,7 +351,7 @@ export function useVoice({
         );
       }
 
-    }, [onTranscript]);
+    }, [enabled, onTranscript]);
 
 
   // ================================================
@@ -367,6 +379,11 @@ export function useVoice({
       setListening(false);
 
     }, []);
+    useEffect(() => {
+      if (!enabled) {
+        stopListening();
+      }
+    }, [enabled, stopListening]);
 
 
   return {

@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 
 type SpeakOptions = {
   onStart?: () => void;
@@ -6,12 +6,30 @@ type SpeakOptions = {
   onError?: () => void;
 };
 
-export function useSpeech() {
+type UseSpeechOptions = {
+  enabled?: boolean;
+};
+
+export function useSpeech({
+  enabled = true,
+}: UseSpeechOptions = {}) {
+  useEffect(() => {
+    if (!enabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [enabled]);
+
   const speak = useCallback(
     (
       text: string,
       options: SpeakOptions = {},
     ) => {
+      if (!enabled) {
+        // Speech is disabled, so don't leave the UI busy.
+        options.onEnd?.();
+        return;
+      }
+
       if (!("speechSynthesis" in window)) {
         options.onError?.();
         return;
@@ -38,15 +56,15 @@ export function useSpeech() {
         options.onError?.();
       };
 
-      window.speechSynthesis.speak(
-        utterance,
-      );
+      window.speechSynthesis.speak(utterance);
     },
-    [],
+    [enabled],
   );
 
   const stop = useCallback(() => {
-    window.speechSynthesis.cancel();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
   }, []);
 
   return {
